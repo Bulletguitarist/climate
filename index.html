@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Climate of India — Monsoon Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html" id="navCompass">Monsoon Atlas</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="controls.html">Controls</a>
+    <a href="winds.html">Winds</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="rainfall.html">Rainfall</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <path class="windline" d="M -50 200 Q 300 150 650 220 T 1300 180"/>
+    <path class="windline" d="M -50 320 Q 350 260 700 340 T 1300 300"/>
+    <path class="windline dry" d="M -50 460 Q 320 520 680 460 T 1300 500"/>
+    <path class="windline dry" d="M -50 580 Q 300 640 650 580 T 1300 620"/>
+    <path class="windline" d="M -50 120 Q 380 80 760 140 T 1300 100"/>
+  </svg>
+  <div class="wrap hero-content">
+    <p class="eyebrow">NCERT · Class 9 · Contemporary India–I · Chapter 4</p>
+    <h1>The Climate<br>of <em>India</em></h1>
+    <p class="lead">One country, one Tropic of Cancer running through its middle, and one great pulsing wind system that turns around twice a year. This is how monsoon geography actually works — mapped, animated, and explained across five pages.</p>
+    <div class="hero-meta">
+      <div>Climate type<span>Monsoon</span></div>
+      <div>Wettest place<span>Mawsynram</span></div>
+      <div>Monsoon duration<span>100–120 days</span></div>
+      <div>Temp. extremes<span>−45°C to 50°C</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>Scroll</div>
+</section>
+
+<!-- ============ WEATHER VS CLIMATE ============ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">01 · The basics</p>
+    <h2 class="reveal">Weather changes by the hour.<br>Climate is the pattern underneath.</h2>
+    <p class="lead reveal">Both are described using the same five elements — temperature, pressure, wind, humidity, precipitation. The difference is time: weather is today's state of the sky, climate is the average of thirty-plus years of it.</p>
+
+    <div class="compare">
+      <div class="card reveal">
+        <div class="weather-icon-row" id="weatherRow"></div>
+        <h3>Weather</h3>
+        <p>The state of the atmosphere over an area <b style="color:var(--parchment)">at a point in time</b>. It can fluctuate within a single day — cool mornings, hot afternoons, an evening dust storm.</p>
+      </div>
+      <div class="card reveal">
+        <div class="climate-badge">30+ years of data</div>
+        <h3>Climate</h3>
+        <p>The <b style="color:var(--parchment)">sum total</b> of weather conditions and variations over a large area, for a long period. It's what lets us say "Rajasthan is hot and dry" without checking today's forecast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEMPERATURE EXTREMES ============ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">02 · Regional contrast</p>
+    <h2 class="reveal">Same country, same afternoon, completely different sky.</h2>
+    <p class="lead reveal">India's monsoon climate has an overall unity — but temperature and rainfall swing wildly from place to place and season to season.</p>
+
+    <div class="therm-grid">
+      <div class="therm reveal">
+        <div class="place">Rajasthan Desert</div>
+        <div class="season">Summer afternoon</div>
+        <div class="bar-track"><div class="bar-fill hot" data-w="100"></div></div>
+        <div class="val">~50°C</div>
+      </div>
+      <div class="therm reveal">
+        <div class="place">Pahalgam, J&amp;K</div>
+        <div class="season">Same summer day</div>
+        <div class="bar-track"><div class="bar-fill hot" data-w="38"></div></div>
+        <div class="val">~20°C</div>
+      </div>
+      <div class="therm reveal">
+        <div class="place">Drass, J&amp;K</div>
+        <div class="season">Winter night</div>
+        <div class="bar-track"><div class="bar-fill cold" data-w="8"></div></div>
+        <div class="val">−45°C</div>
+      </div>
+      <div class="therm reveal">
+        <div class="place">Thiruvananthapuram</div>
+        <div class="season">Same winter night</div>
+        <div class="bar-track"><div class="bar-fill cold" data-w="64"></div></div>
+        <div class="val">22°C</div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <b>Do you know?</b> In the Thar Desert, day temperature can hit 50°C and fall to near 15°C the very same night — a 35°C swing. In the Andaman &amp; Nicobar Islands and Kerala, day and night temperatures barely differ, thanks to the moderating sea.
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER NAV TILES ============ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Read the chapter, page by page</p>
+    <h2 class="reveal">Four more stops in this atlas</h2>
+    <div class="tile-grid">
+      <a class="tile reveal" href="controls.html">
+        <span class="tile-icon" data-icon="compass"></span>
+        <span class="tile-num">Page 02</span>
+        <h3>Climatic Controls</h3>
+        <p>The six forces — latitude, altitude, pressure &amp; wind, the sea, ocean currents, relief — and why India sits half-tropical, half-subtropical.</p>
+        <span class="go">Explore →</span>
+      </a>
+      <a class="tile reveal" href="winds.html">
+        <span class="tile-icon" data-icon="wind"></span>
+        <span class="tile-num">Page 03</span>
+        <h3>Pressure &amp; the Monsoon</h3>
+        <p>An interactive January ⇄ June map, jet streams, and the five-part mechanism behind the monsoon.</p>
+        <span class="go">Explore →</span>
+      </a>
+      <a class="tile reveal" href="seasons.html">
+        <span class="tile-icon" data-icon="leaf"></span>
+        <span class="tile-num">Page 04</span>
+        <h3>The Four Seasons</h3>
+        <p>Winter, the hot weather, the advancing monsoon, and the retreating monsoon — animated, side by side.</p>
+        <span class="go">Explore →</span>
+      </a>
+      <a class="tile reveal" href="rainfall.html">
+        <span class="tile-icon" data-icon="drop"></span>
+        <span class="tile-num">Page 05</span>
+        <h3>Onset &amp; Rainfall</h3>
+        <p>How the monsoon marches from Kerala to the Himalayas, and why rainfall ranges from 8 cm to over 400 cm.</p>
+        <span class="go">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Padhoooo
+</footer>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script>
+  // Weather icon row (cycles through icon types instead of emoji)
+  const weatherIconKeys = ['sun','cloudSun','rain','storm','fog'];
+  const weatherRow = document.getElementById('weatherRow');
+  weatherIconKeys.forEach(k=>{
+    const span = document.createElement('span');
+    span.className='weather-icon';
+    span.innerHTML = ICONS[k]();
+    weatherRow.appendChild(span);
+  });
+  const wIcons = weatherRow.querySelectorAll('.weather-icon');
+  let wi = 0;
+  setInterval(()=>{
+    wIcons.forEach(i=>i.classList.remove('active'));
+    wIcons[wi % wIcons.length].classList.add('active');
+    wi++;
+  }, 900);
+
+  // Tile icons + nav brand icon
+  document.querySelectorAll('.tile-icon').forEach(el=>{
+    el.innerHTML = ICONS[el.dataset.icon]();
+  });
+  document.getElementById('navCompass').innerHTML = ICONS.compass() + 'Monsoon Atlas';
+</script>
+</body>
+</html>

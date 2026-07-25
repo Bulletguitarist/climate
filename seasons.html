@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four Seasons — Monsoon Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html" id="navCompass">Monsoon Atlas</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="controls.html">Controls</a>
+    <a href="winds.html">Winds</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="rainfall.html">Rainfall</a>
+  </div>
+</nav>
+
+<section style="padding-top:150px;">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 · The four seasons</p>
+    <h2 class="reveal">One climate, four very different moods</h2>
+    <p class="lead reveal">India recognises four broad seasons — shaped entirely by the advancing and retreating monsoon.</p>
+
+    <div class="season-grid">
+      <div class="season-card winter reveal">
+        <div class="season-icon" id="snowIcon"></div>
+        <h4>Winter</h4>
+        <div class="months">Mid-Nov — Feb</div>
+        <p>North-east trade winds blow from land to sea — dry almost everywhere. Cold, dry winds from the north; frost and Himalayan snowfall common.</p>
+        <p><b style="color:var(--parchment)">Western disturbances</b> from the Mediterranean bring vital winter rain ("mahawat") for rabi crops.</p>
+      </div>
+      <div class="season-card summer reveal">
+        <div class="season-icon" id="sunIcon"></div>
+        <h4>Hot Weather</h4>
+        <div class="months">March — May</div>
+        <p>Temperatures reach 45°C in the north-west. The <b style="color:var(--parchment)">loo</b> — hot, dry daytime winds — can be fatal on direct exposure.</p>
+        <p>Dust storms, "Kaal Baisakhi" thunderstorms in Bengal, and "mango showers" in Kerala &amp; Karnataka.</p>
+      </div>
+      <div class="season-card monsoon reveal">
+        <div class="season-icon" id="rainIcon"></div>
+        <h4>Advancing Monsoon</h4>
+        <div class="months">June — September</div>
+        <p>The rainy season. Windward Western Ghats get 250+ cm. Mawsynram (Khasi Hills) sees the highest average rainfall on Earth.</p>
+        <p>Rain comes in wet and dry "breaks," governed by the shifting monsoon trough.</p>
+      </div>
+      <div class="season-card retreat reveal">
+        <div class="season-icon" id="leafIcon"></div>
+        <h4>Retreating Monsoon</h4>
+        <div class="months">Oct — Nov</div>
+        <p>Skies clear, but high heat + humidity create oppressive "October heat." Low pressure shifts to the Bay of Bengal.</p>
+        <p>Cyclonic depressions from the Andaman Sea batter the eastern coast — the Coromandel Coast gets most of its rain here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pager">
+    <a class="prev" href="winds.html">← <span class="lbl">Pressure &amp; the Monsoon</span></a>
+    <a class="next" href="rainfall.html"><span class="lbl">Onset &amp; Rainfall</span> →</a>
+  </div>
+</div>
+
+<footer>
+  Padhoooo
+</footer>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('navCompass').innerHTML = ICONS.compass() + 'Monsoon Atlas';
+
+  function makeSnow(container, count){
+    for(let i=0;i<count;i++){
+      const f = document.createElement('div');
+      f.className='snowflake';
+      f.innerHTML = ICONS.snow();
+      f.style.left = (10 + Math.random()*80) + '%';
+      f.style.animationDuration = (2.5 + Math.random()*2)+'s';
+      f.style.animationDelay = (Math.random()*2)+'s';
+      const size = 8+Math.random()*8;
+      f.querySelector('svg').style.width = size+'px';
+      f.querySelector('svg').style.height = size+'px';
+      container.appendChild(f);
+    }
+  }
+  function makeRain(container, count){
+    for(let i=0;i<count;i++){
+      const d = document.createElement('div');
+      d.className='drop';
+      d.style.left = (8 + Math.random()*84) + '%';
+      d.style.animationDuration = (0.6+Math.random()*0.6)+'s';
+      d.style.animationDelay = (Math.random()*1)+'s';
+      container.appendChild(d);
+    }
+  }
+  makeSnow(document.getElementById('snowIcon'), 10);
+  makeRain(document.getElementById('rainIcon'), 14);
+
+  const sunEl = document.getElementById('sunIcon');
+  const sb = document.createElement('div');
+  sb.className='sunburst';
+  sb.innerHTML = ICONS.sun();
+  sunEl.appendChild(sb);
+
+  const leafC = document.getElementById('leafIcon');
+  [0,1,2].forEach(i=>{
+    const l = document.createElement('div');
+    l.className='leaf';
+    l.innerHTML = ICONS.leaf();
+    l.style.left = (10+i*30)+'%';
+    l.style.animationDelay = (i*0.6)+'s';
+    leafC.appendChild(l);
+  });
+</script>
+</body>
+</html>

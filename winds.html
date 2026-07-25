@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure &amp; the Monsoon — Monsoon Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html" id="navCompass">Monsoon Atlas</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="controls.html">Controls</a>
+    <a href="winds.html">Winds</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="rainfall.html">Rainfall</a>
+  </div>
+</nav>
+
+<section class="map-section" style="padding-top:150px;">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 · Pressure &amp; wind reversal</p>
+    <h2 class="reveal">The wind system flips, twice a year</h2>
+    <p class="lead reveal">This reversal is the whole story of the monsoon. Toggle between January and June to see the pressure belts — and the winds — turn around completely.</p>
+
+    <div class="toggle-bar reveal">
+      <button class="toggle-btn dry active" id="btnJan">January · Winter</button>
+      <button class="toggle-btn" id="btnJun">June · Summer</button>
+    </div>
+
+    <div class="map-stage reveal">
+      <div class="map-box">
+        <svg viewBox="0 0 400 400" width="100%" height="100%">
+          <path d="M200 40 L260 90 L270 160 L300 220 L260 300 L220 360 L180 340 L150 260 L120 190 L140 110 Z"
+                fill="#0f2038" stroke="var(--line)" stroke-width="1"/>
+          <text x="200" y="22" text-anchor="middle" fill="var(--ink-dim)" font-family="IBM Plex Mono" font-size="10">SCHEMATIC · NOT TO SCALE</text>
+          <text x="200" y="58" text-anchor="middle" fill="var(--parchment)" font-family="IBM Plex Mono" font-size="9">HIMALAYAS (N)</text>
+          <circle cx="150" cy="290" r="3" fill="var(--sun)"/>
+          <text x="158" y="294" fill="var(--ink-dim)" font-family="IBM Plex Mono" font-size="8">Kerala tip</text>
+          <circle cx="130" cy="150" r="3" fill="var(--sun)"/>
+          <text x="90" y="140" fill="var(--ink-dim)" font-family="IBM Plex Mono" font-size="8">Rajasthan</text>
+          <circle cx="255" cy="130" r="3" fill="var(--sun)"/>
+          <text x="262" y="120" fill="var(--ink-dim)" font-family="IBM Plex Mono" font-size="8">Assam</text>
+          <text id="pressureLabel" x="200" y="80" text-anchor="middle" fill="var(--rain)" font-family="IBM Plex Mono" font-size="10" font-weight="600">HIGH PRESSURE</text>
+
+          <g id="arrowsWinter">
+            <path d="M200 90 L165 200" stroke="var(--sun)" stroke-width="2" marker-end="url(#arrowSun)"/>
+            <path d="M210 90 L230 210" stroke="var(--sun)" stroke-width="2" marker-end="url(#arrowSun)"/>
+            <path d="M195 90 L120 230" stroke="var(--sun)" stroke-width="2" marker-end="url(#arrowSun)"/>
+            <path d="M215 95 L280 240" stroke="var(--sun)" stroke-width="2" marker-end="url(#arrowSun)"/>
+          </g>
+          <g id="arrowsSummer" style="display:none;">
+            <path d="M170 330 L195 130" stroke="var(--rain)" stroke-width="2" marker-end="url(#arrowRain)"/>
+            <path d="M140 260 L180 110" stroke="var(--rain)" stroke-width="2" marker-end="url(#arrowRain)"/>
+            <path d="M230 300 L215 120" stroke="var(--rain)" stroke-width="2" marker-end="url(#arrowRain)"/>
+            <path d="M270 220 L235 110" stroke="var(--rain)" stroke-width="2" marker-end="url(#arrowRain)"/>
+          </g>
+
+          <defs>
+            <marker id="arrowSun" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="var(--sun)"/>
+            </marker>
+            <marker id="arrowRain" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="var(--rain)"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="legend">
+          <span><i style="background:var(--sun)"></i>Winter · dry NE winds (land → sea)</span>
+          <span><i style="background:var(--rain)"></i>Summer · moist SW monsoon (sea → land)</span>
+        </div>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <h3 id="infoTitle">Winter (December–February)</h3>
+        <p id="infoText">A high-pressure zone builds up north of the Himalayas. Cold, dry winds blow outward from this zone toward the low-pressure oceans to the south — carrying almost no moisture, since they originate and travel over land.</p>
+        <ul class="info-list" id="infoList">
+          <li><b>Pressure centre</b><span>North of the Himalayas</span></li>
+          <li><b>Wind direction</b><span>Land → sea (outward, north-easterly)</span></li>
+          <li><b>Effect</b><span>Dry season almost everywhere — except the Tamil Nadu coast, which faces these winds coming off the Bay of Bengal</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid-2">
+    <div class="reveal">
+      <p class="eyebrow">Upper air</p>
+      <h2>Two jet streams, steering the sky above</h2>
+      <p style="color:var(--ink-dim)">Above 12,000 m, narrow high-speed westerly belts called <b style="color:var(--parchment)">jet streams</b> dominate circulation. Their speed ranges from about 110 km/h in summer to 184 km/h in winter.</p>
+    </div>
+    <div class="reveal" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="card">
+        <h3 style="font-size:18px;display:flex;align-items:center;gap:10px;"><span style="width:22px;height:22px;color:var(--rain);display:inline-block;" data-icon="wind"></span>Sub-tropical westerly jet</h3>
+        <p>Blows south of the Himalayas nearly all year. In winter, it steers <b style="color:var(--parchment)">western cyclonic disturbances</b> from the Mediterranean into north India — bringing the winter rain known as <em>mahawat</em>, vital for rabi crops.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:18px;display:flex;align-items:center;gap:10px;"><span style="width:22px;height:22px;color:var(--sun);display:inline-block;" data-icon="wind"></span>Tropical easterly jet</h3>
+        <p>In summer, the westerly jet shifts north of the Himalayas, and an easterly jet stream takes over above peninsular India, near 14°N — a key trigger for the monsoon's arrival.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Mechanism</p>
+    <h2 class="reveal">Five conditions that make the monsoon happen</h2>
+    <p class="lead reveal">The monsoon isn't one single cause — it's several atmospheric events lining up together, all across the tropical belt between 20°N and 20°S.</p>
+
+    <div class="mech-list">
+      <div class="mech-item reveal"><div class="letter">a</div><div><h4>Differential heating of land and water</h4><p>The Indian landmass heats up faster than the surrounding seas, creating low pressure over land and comparatively high pressure over the oceans.</p></div></div>
+      <div class="mech-item reveal"><div class="letter">b</div><div><h4>Shift of the Inter Tropical Convergence Zone (ITCZ)</h4><p>In summer the ITCZ — normally near 5°N — shifts over the Ganga plain, becoming the "monsoon trough."</p></div></div>
+      <div class="mech-item reveal"><div class="letter">c</div><div><h4>High-pressure area east of Madagascar</h4><p>Around 20°S over the Indian Ocean, its intensity and position directly affect the strength of the Indian monsoon.</p></div></div>
+      <div class="mech-item reveal"><div class="letter">d</div><div><h4>Intense heating of the Tibetan plateau</h4><p>Strong vertical air currents form, creating low pressure over the plateau at about 9 km above sea level.</p></div></div>
+      <div class="mech-item reveal"><div class="letter">e</div><div><h4>The jet stream switch</h4><p>The westerly jet moves north of the Himalayas while a tropical easterly jet sets up over the peninsula — the atmospheric green light for monsoon onset.</p></div></div>
+    </div>
+
+    <div class="callout reveal">
+      <b>El Niño &amp; ENSO</b> — Normally the eastern Pacific and eastern Indian Ocean see opposite pressure trends (the Southern Oscillation). Every 2–5 years a warm current called El Niño replaces the cold Peruvian current off Peru's coast — and when SO and El Niño occur together, it's called <b style="color:var(--parchment)">ENSO</b>, and it can mean a weaker, delayed monsoon.
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pager">
+    <a class="prev" href="controls.html">← <span class="lbl">Climatic Controls</span></a>
+    <a class="next" href="seasons.html"><span class="lbl">The Four Seasons</span> →</a>
+  </div>
+</div>
+
+<footer>
+  Padhoooo
+</footer>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script>
+  document.querySelectorAll('[data-icon]').forEach(el=>{
+    if(ICONS[el.dataset.icon]) el.innerHTML = ICONS[el.dataset.icon]();
+  });
+  document.getElementById('navCompass').innerHTML = ICONS.compass() + 'Monsoon Atlas';
+
+  const btnJan = document.getElementById('btnJan');
+  const btnJun = document.getElementById('btnJun');
+  const arrowsWinter = document.getElementById('arrowsWinter');
+  const arrowsSummer = document.getElementById('arrowsSummer');
+  const pressureLabel = document.getElementById('pressureLabel');
+  const infoTitle = document.getElementById('infoTitle');
+  const infoText = document.getElementById('infoText');
+  const infoList = document.getElementById('infoList');
+
+  function showWinter(){
+    btnJan.classList.add('active'); btnJun.classList.remove('active');
+    arrowsWinter.style.display='block'; arrowsSummer.style.display='none';
+    pressureLabel.textContent = 'HIGH PRESSURE (NORTH)';
+    pressureLabel.setAttribute('fill','var(--sun)');
+    infoTitle.textContent = 'Winter (December–February)';
+    infoText.textContent = 'A high-pressure zone builds up north of the Himalayas. Cold, dry winds blow outward from this zone toward the low-pressure oceans to the south — carrying almost no moisture, since they originate and travel over land.';
+    infoList.innerHTML = `
+      <li><b>Pressure centre</b><span>North of the Himalayas</span></li>
+      <li><b>Wind direction</b><span>Land → sea (outward, north-easterly)</span></li>
+      <li><b>Effect</b><span>Dry season almost everywhere — except the Tamil Nadu coast, which faces these winds off the Bay of Bengal</span></li>`;
+  }
+  function showSummer(){
+    btnJun.classList.add('active'); btnJan.classList.remove('active');
+    arrowsWinter.style.display='none'; arrowsSummer.style.display='block';
+    pressureLabel.textContent = 'LOW PRESSURE (NORTH)';
+    pressureLabel.setAttribute('fill','var(--rain)');
+    infoTitle.textContent = 'Summer (June–September)';
+    infoText.textContent = 'Interior Asia and north-west India heat up sharply, forming a low-pressure zone. Air rushes in from the high-pressure area over the southern Indian Ocean, crosses the equator, and curves in as the South-West Monsoon.';
+    infoList.innerHTML = `
+      <li><b>Pressure centre</b><span>Interior Asia &amp; NW India (low)</span></li>
+      <li><b>Wind direction</b><span>Sea → land (inward, south-westerly)</span></li>
+      <li><b>Effect</b><span>Warm ocean winds gather moisture and bring widespread rainfall across the mainland</span></li>`;
+  }
+  btnJan.addEventListener('click', showWinter);
+  btnJun.addEventListener('click', showSummer);
+</script>
+</body>
+</html>

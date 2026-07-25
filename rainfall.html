@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onset &amp; Rainfall — Monsoon Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html" id="navCompass">Monsoon Atlas</a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="controls.html">Controls</a>
+    <a href="winds.html">Winds</a>
+    <a href="seasons.html">Seasons</a>
+    <a href="rainfall.html">Rainfall</a>
+  </div>
+</nav>
+
+<section style="padding-top:150px;">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 · Onset &amp; advance</p>
+    <h2 class="reveal">Kerala to the Himalayas in six weeks</h2>
+    <p class="lead reveal">The monsoon arrives at the southern tip of India in the first week of June, then splits into an Arabian Sea branch and a Bay of Bengal branch — racing north.</p>
+
+    <div class="timeline-wrap reveal" id="timelineWrap">
+      <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div>
+      <div class="timeline-points" id="timelinePoints">
+        <div class="tpoint">1 Jun<span class="place">Kerala coast</span></div>
+        <div class="tpoint">10 Jun<span class="place">Mumbai</span></div>
+        <div class="tpoint">1 Jun<span class="place">Assam</span></div>
+        <div class="tpoint">29 Jun<span class="place">Delhi</span></div>
+        <div class="tpoint">Mid-Jul<span class="place">Himachal Pradesh</span></div>
+        <div class="tpoint">Mid-Jul<span class="place">Rest of India</span></div>
+      </div>
+    </div>
+
+    <div class="callout reveal" style="margin-top:50px;">
+      <b>Withdrawal is slower.</b> It begins in the north-west by early September, clears the northern peninsula by mid-October, and finally leaves the rest of the country by early December — a far more gradual retreat than the rapid June advance.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Distribution of rainfall</p>
+    <h2 class="reveal">From 400+ cm to under 10 cm — in the same country</h2>
+    <p class="lead reveal">Annual rainfall varies more sharply across India than almost anywhere else on Earth.</p>
+
+    <div class="rain-bars reveal" id="rainBars">
+      <div class="rain-bar-col"><div class="val">225</div><div class="rain-bar" data-h="90" style="background:linear-gradient(180deg,#5fd0c4,#2f7d76);"></div><div class="lbl">Shillong<br>(Khasi Hills)</div></div>
+      <div class="rain-bar-col"><div class="val">183</div><div class="rain-bar" data-h="73"></div><div class="lbl">Mumbai</div></div>
+      <div class="rain-bar-col"><div class="val">181</div><div class="rain-bar" data-h="72"></div><div class="lbl">Thiruvanantha&shy;puram</div></div>
+      <div class="rain-bar-col"><div class="val">162</div><div class="rain-bar" data-h="65"></div><div class="lbl">Kolkata</div></div>
+      <div class="rain-bar-col"><div class="val">129</div><div class="rain-bar" data-h="51"></div><div class="lbl">Chennai</div></div>
+      <div class="rain-bar-col"><div class="val">67</div><div class="rain-bar" data-h="27"></div><div class="lbl">Delhi</div></div>
+      <div class="rain-bar-col"><div class="val">37</div><div class="rain-bar" data-h="15" style="background:linear-gradient(180deg,#f2a65a,#c97f3d);"></div><div class="lbl">Jodhpur</div></div>
+      <div class="rain-bar-col"><div class="val">8.5</div><div class="rain-bar" data-h="4" style="background:linear-gradient(180deg,#f2a65a,#c97f3d);"></div><div class="lbl">Leh</div></div>
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-top:14px;">Average annual rainfall in cm — NCERT Table I</p>
+
+    <div class="callout reveal" style="margin-top:36px;">
+      <b>Why the extremes?</b> The Western Ghats and north-east catch the monsoon head-on and wring out heavy rain. Western Rajasthan, Leh, and the Deccan's rain-shadow zones lie beyond the moisture's reach — leaving them chronically drought-prone, while high-rainfall regions stay flood-prone.
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap reveal">
+    <p class="eyebrow" style="justify-content:center;">The takeaway</p>
+    <blockquote>"The seasonal alternation of the wind systems, and the rhythmic cycle they create, bind the whole country — from north to south, east to west — into a single, unifying framework of life and agriculture."</blockquote>
+    <p class="source">— adapted from NCERT, Contemporary India–I, Ch. 4: Climate</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="pager">
+    <a class="prev" href="seasons.html">← <span class="lbl">The Four Seasons</span></a>
+    <a class="next" href="index.html"><span class="lbl">Back to start</span> →</a>
+  </div>
+</div>
+
+<footer>
+  Padhoooo
+</footer>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('navCompass').innerHTML = ICONS.compass() + 'Monsoon Atlas';
+</script>
+</body>
+</html>
